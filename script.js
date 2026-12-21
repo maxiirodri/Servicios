@@ -4,8 +4,8 @@ const WHATSAPP = "5493878416616"; // código de país + área + número, sin + n
 // Productos, servicios y cursos. precio en pesos (número, sin puntos).
 const CATALOGO = {
   productos: [
-    { id: "duga", nombre: "Planchita duga", desc: "Planchita nueva", precio: 70000, img: "img/productos/duga.JPG" },
-    { id: "bio", nombre: "Biotina", desc: "250 ml.", precio: 8000, img: "img/productos/biotina.JPG" },
+    { id: "duga", nombre: "Planchita duga", desc: "Planchita nueva", precio: 70000, img: "img/productos/duga.jpg" },
+    { id: "bio", nombre: "Biotina", desc: "250 ml.", precio: 8000, img: "img/productos/biotina.jpg" },
     { id: "ali1", nombre: "Alisado Colageno", desc: "250 ml.", precio: 8000, img: "img/productos/nutricion1.JPG" },
     { id: "ali2", nombre: "Nutricion Biotina", desc: "250 ml.", precio: 8000, img: "img/productos/nutricion2.JPG" },
     { id: "ali3", nombre: "Nutricion Argan", desc: "250 ml.", precio: 8000, img: "img/productos/nutricion3.JPG" },
