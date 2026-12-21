@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra | YaDash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="extra.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="checkout">
+    <h2 class="seccion__titulo">Finalizar compra</h2>
+
+    <section class="caja">
+      <h3>Tu pedido</h3>
+      <div id="resumen"></div>
+    </section>
+
+    <section class="caja">
+      <h3>Datos para la transferencia</h3>
+      <!-- Reemplazá estos datos por los tuyos -->
+      <dl class="datos">
+        <dt>Titular</dt><dd>Maximiliano Rodriguez</dd>
+        <dt>CVU</dt><dd id="cvu">0000000000000000000000</dd>
+        <dt>Alias</dt><dd>tu.alias.aqui</dd>
+      </dl>
+      <button type="button" class="btn btn--suave" id="copiar-cvu">Copiar CVU</button>
+    </section>
+
+    <form class="caja" id="form-pedido">
+      <h3>Tus datos</h3>
+      <label>Nombre y apellido <input name="nombre" required autocomplete="name"></label>
+      <label>Teléfono <input name="telefono" type="tel" required autocomplete="tel"></label>
+      <label>Dirección o aclaración de entrega <textarea name="nota" rows="3"></textarea></label>
+      <p class="aviso">Al enviar se abre WhatsApp con tu pedido listo. Cuando hagas la transferencia, mandanos el comprobante por ahí.</p>
+      <button type="submit" class="btn">Enviar pedido por WhatsApp</button>
+    </form>
+  </main>
+</body>
+</html>

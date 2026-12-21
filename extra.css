@@ -1,0 +1,68 @@
+/* Se carga después de styles.css: pisa el header y suma menú, carrito, pago y WhatsApp */
+
+/* Header: logo a la izquierda, acciones a la derecha */
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; position: relative; text-align: left; }
+.header__titulo { margin: 0; }
+.header__logo { height: clamp(48px, 10vw, 72px); }
+.header__acciones { display: flex; align-items: center; gap: .6rem; }
+
+.icono-btn { position: relative; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--rosa); color: var(--fucsia-oscuro); display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.icono-btn:hover, .icono-btn:focus-visible { background: #fff; }
+.icono-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #fff; color: var(--fucsia); font-size: .75rem; font-weight: 500; display: grid; place-items: center; }
+.badge[data-n="0"] { display: none; }
+
+/* Menú desplegable */
+.menu { position: absolute; top: 100%; right: 1rem; z-index: 20; min-width: 210px; display: none; flex-direction: column; background: #fff; border: 2px solid var(--rosa-claro); border-radius: 14px; padding: .5rem; box-shadow: 0 10px 24px rgba(143, 15, 85, .18); }
+.menu.abierto { display: flex; }
+.menu a { padding: .7rem 1rem; border-radius: 8px; color: var(--fucsia-oscuro); font-weight: 500; text-decoration: none; }
+.menu a:hover, .menu a:focus-visible { background: var(--rosa-claro); }
+
+/* Tarjetas y botones */
+a.producto { color: inherit; text-decoration: none; }
+.seccion__titulo { grid-column: 1 / -1; font-family: var(--fuente-titulo); font-size: clamp(2rem, 5vw, 2.75rem); color: var(--fucsia); }
+.producto__precio { font-weight: 500; color: var(--fucsia-oscuro); margin-top: .25rem; }
+.btn { display: inline-block; margin-top: .9rem; padding: .7rem 1.4rem; border: 0; border-radius: 999px; background: var(--fucsia); color: #fff; font: 500 1rem var(--fuente-texto); text-decoration: none; cursor: pointer; transition: background .2s; }
+.btn:hover, .btn:focus-visible { background: var(--fucsia-oscuro); }
+.btn[hidden] { display: none; }
+.btn--suave { background: var(--rosa-claro); color: var(--fucsia-oscuro); }
+.btn--suave:hover { background: var(--rosa); }
+
+/* Carrito (panel lateral) */
+.carrito { position: fixed; top: 0; right: 0; bottom: 0; z-index: 40; width: min(380px, 100%); display: flex; flex-direction: column; background: #fff; border-left: 4px solid var(--fucsia); transform: translateX(100%); visibility: hidden; transition: transform .25s, visibility .25s; }
+.carrito.abierto { transform: none; visibility: visible; }
+.carrito__cab { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 2px solid var(--rosa-claro); }
+.carrito__cab h2 { font-family: var(--fuente-titulo); font-size: 1.6rem; color: var(--fucsia); }
+.carrito__lista { flex: 1; overflow-y: auto; padding: .5rem 1.25rem; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; padding: .8rem 0; border-bottom: 1px solid var(--rosa-claro); }
+.item__cant { display: flex; align-items: center; gap: .5rem; }
+.item__cant button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--rosa-claro); color: var(--fucsia-oscuro); font-size: 1.1rem; cursor: pointer; }
+.carrito__pie { padding: 1rem 1.25rem 1.25rem; border-top: 2px solid var(--rosa-claro); }
+.total { display: flex; justify-content: space-between; gap: 1rem; font-weight: 500; }
+.carrito__pie .total { font-size: 1.15rem; }
+.vacio { padding: 1rem 0; color: var(--fucsia-oscuro); }
+
+/* Pago */
+.checkout { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 2.5rem; display: grid; gap: 1.25rem; align-content: start; }
+.caja { background: #fff; border: 2px solid var(--rosa-claro); border-radius: 18px; padding: 1.25rem; }
+.caja h3 { font-family: var(--fuente-titulo); font-size: 1.5rem; color: var(--fucsia-oscuro); margin-bottom: .6rem; }
+.caja label { display: block; margin-top: .8rem; font-weight: 500; }
+.caja input, .caja textarea { display: block; width: 100%; margin-top: .3rem; padding: .65rem .8rem; border: 2px solid var(--rosa); border-radius: 10px; font: inherit; color: var(--texto); background: var(--rosa-fondo); }
+.caja input:focus, .caja textarea:focus { outline: 3px solid var(--fucsia); outline-offset: 1px; }
+.caja hr { border: 0; border-top: 2px solid var(--rosa-claro); margin: .6rem 0; }
+.datos { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; }
+.datos dt { font-weight: 500; }
+.datos dd { overflow-wrap: anywhere; }
+.aviso { margin-top: .8rem; font-size: .9rem; }
+
+/* Botón flotante de WhatsApp */
+.wpp { position: fixed; right: 1rem; bottom: 1rem; z-index: 30; width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); transition: transform .2s; }
+.wpp:hover, .wpp:focus-visible { transform: scale(1.08); }
+.wpp svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Footer: redes en columna, a la izquierda, con ícono + texto */
+.redes { flex-direction: column; gap: .6rem; margin-top: .5rem; }
+.redes__enlace, .redes__enlace:hover, .redes__enlace:focus-visible { width: auto; height: auto; display: inline-flex; align-items: center; gap: .75rem; border-radius: 0; background: none; color: var(--rosa-claro); font-weight: 500; text-decoration: none; }
+.redes__enlace svg { box-sizing: content-box; width: 24px; height: 24px; padding: 11px; border-radius: 50%; background: var(--rosa); color: var(--fucsia-oscuro); transition: background .2s; }
+.redes__enlace:hover, .redes__enlace:focus-visible { color: #fff; }
+.redes__enlace:hover svg, .redes__enlace:focus-visible svg { background: #fff; color: var(--fucsia); }
